@@ -27,14 +27,14 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .museum-card {
-      background: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(15, 23, 42, 0.09);
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
     }
     .museum-btn {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.68);
       border: 1px solid rgba(15, 23, 42, 0.12);
       color: #334155;
       transition: all 0.16s ease;
@@ -108,7 +108,7 @@
   <div id="canvas-container"></div>
 
   <!-- Top-Left Compact Museum Telemetry Badge -->
-  <div class="fixed top-3 left-3 z-20 flex flex-col gap-2 max-w-[325px] sm:max-w-[350px] pointer-events-auto">
+  <div class="fixed top-3 left-3 z-20 flex flex-col gap-2 max-w-[335px] sm:max-w-[370px] pointer-events-auto">
     <div class="museum-card rounded-2xl p-3 sm:p-3.5">
       <div class="flex items-start justify-between gap-2">
         <div>
@@ -116,7 +116,7 @@
             <span class="w-2 h-2 rounded-full bg-red-600"></span>
             <h1 class="text-sm font-bold tracking-tight text-slate-900">AUDI 2.5L I5 • QUATTRO 6MT</h1>
           </div>
-          <p class="text-[11px] text-slate-500 mt-0.5">EA855 1-2-4-5-3 • Cutaway Helical Gearbox</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">EA855 1-2-4-5-3 • Sculpted Museum Cutaway</p>
         </div>
         <button id="btn-audio" class="museum-btn rounded-xl px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5" title="Toggle 5-Cylinder Sound">
           <span id="audio-icon">🔇</span>
@@ -125,22 +125,26 @@
       </div>
 
       <!-- Compact Live Telemetry -->
-      <div class="grid grid-cols-4 gap-1.5 mt-2.5 pt-2.5 border-t border-slate-900/10">
+      <div class="grid grid-cols-5 gap-1.5 mt-2.5 pt-2.5 border-t border-slate-900/10">
         <div class="bg-slate-900/[0.04] rounded-xl p-1.5 text-center">
           <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">RPM</div>
-          <div id="tel-rpm" class="mono text-xs sm:text-sm font-semibold text-slate-900">1200</div>
+          <div id="tel-rpm" class="mono text-xs font-semibold text-slate-900">1200</div>
         </div>
         <div class="bg-slate-900/[0.04] rounded-xl p-1.5 text-center">
           <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">GEAR</div>
-          <div id="tel-gear" class="mono text-xs sm:text-sm font-semibold text-red-600">1 (3.40)</div>
+          <div id="tel-gear" class="mono text-xs font-semibold text-red-600">1</div>
         </div>
         <div class="bg-slate-900/[0.04] rounded-xl p-1.5 text-center">
-          <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">FLANGE</div>
-          <div id="tel-outrpm" class="mono text-xs sm:text-sm font-semibold text-sky-700">91</div>
+          <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">OUT</div>
+          <div id="tel-outrpm" class="mono text-xs font-semibold text-sky-700">353</div>
+        </div>
+        <div class="bg-slate-900/[0.04] rounded-xl p-1.5 text-center">
+          <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">FIRE</div>
+          <div id="tel-fire" class="mono text-xs font-semibold text-orange-600">C1</div>
         </div>
         <div class="bg-slate-900/[0.04] rounded-xl p-1.5 text-center">
           <div class="text-[9px] uppercase tracking-wider text-slate-500 font-medium">CRANK</div>
-          <div id="tel-angle" class="mono text-xs sm:text-sm font-semibold text-amber-700">0°</div>
+          <div id="tel-angle" class="mono text-xs font-semibold text-amber-700">0°</div>
         </div>
       </div>
     </div>
@@ -150,8 +154,8 @@
   <div class="fixed top-3 right-3 z-20 flex flex-col items-end gap-2 pointer-events-auto">
     <div class="flex items-center gap-1.5">
       <div class="museum-card rounded-xl px-2.5 py-1.5 text-[11px] mono text-slate-600 hidden sm:flex items-center gap-1.5" title="Camera Zoom / Distance">
-        <span>Dist</span>
-        <span id="lbl-zoom" class="font-semibold text-slate-900">5.2m</span>
+        <span>Zoom</span>
+        <span id="lbl-zoom" class="font-semibold text-slate-900">0.62m</span>
       </div>
       <button id="btn-reset-view" class="museum-card rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-white/95 transition">
         Reset View
@@ -162,7 +166,7 @@
       </button>
     </div>
 
-    <div id="controls-panel" class="museum-card rounded-2xl p-3.5 w-[268px] sm:w-[288px] max-h-[76vh] overflow-y-auto custom-scroll flex flex-col gap-3.5">
+    <div id="controls-panel" class="museum-card rounded-2xl p-3.5 w-[272px] sm:w-[292px] max-h-[76vh] overflow-y-auto custom-scroll flex flex-col gap-3.5">
       <!-- Pastel Backdrop Picker -->
       <div>
         <div class="flex items-center justify-between mb-1.5">
@@ -171,9 +175,9 @@
         </div>
         <div class="flex items-center gap-2.5">
           <button class="swatch-btn active" data-color="#F2EDE4" data-name="Warm Ivory" style="background:#F2EDE4" title="Warm Ivory"></button>
-          <button class="swatch-btn" data-color="#E4EFF7" data-name="Pastel Sky" style="background:#E4EFF7" title="Pastel Sky"></button>
+          <button class="swatch-btn" data-color="#E4EEF5" data-name="Pastel Sky" style="background:#E4EEF5" title="Pastel Sky"></button>
           <button class="swatch-btn" data-color="#E6EFE8" data-name="Pastel Sage" style="background:#E6EFE8" title="Pastel Sage"></button>
-          <button class="swatch-btn" data-color="#F5E8EC" data-name="Pastel Blush" style="background:#F5E8EC" title="Pastel Blush"></button>
+          <button class="swatch-btn" data-color="#F4E7EA" data-name="Pastel Blush" style="background:#F4E7EA" title="Pastel Blush"></button>
         </div>
       </div>
 
@@ -181,8 +185,8 @@
       <div>
         <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1.5">Glass Harness</div>
         <div class="grid grid-cols-3 gap-1">
-          <button class="museum-btn harness-btn rounded-lg py-1.5 text-[11px] font-medium" data-mode="full">Full Glass</button>
-          <button class="museum-btn harness-btn active rounded-lg py-1.5 text-[11px] font-medium" data-mode="half">Half Cut</button>
+          <button class="museum-btn harness-btn active rounded-lg py-1.5 text-[11px] font-medium" data-mode="full">Full Glass</button>
+          <button class="museum-btn harness-btn rounded-lg py-1.5 text-[11px] font-medium" data-mode="half">Half Cut</button>
           <button class="museum-btn harness-btn rounded-lg py-1.5 text-[11px] font-medium" data-mode="hidden">Hidden</button>
         </div>
       </div>
@@ -191,18 +195,19 @@
       <div>
         <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1.5">Camera Presets</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button class="museum-btn cam-btn active rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="gearbox">Helical Gearbox</button>
-          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="full">Museum Full</button>
-          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="pistons">Pistons & Crank</button>
-          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="valvetrain">Valvetrain</button>
-          <button class="museum-btn cam-btn col-span-2 rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="macro">Gear Tooth Macro</button>
+          <button class="museum-btn cam-btn active rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="hero">Museum Hero</button>
+          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="gearbox">Helical Gearbox</button>
+          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="sidediff">Side Diff</button>
+          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="pistons">Crank & Pistons</button>
+          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="macro">Bore Macro</button>
+          <button class="museum-btn cam-btn rounded-lg py-1.5 px-2 text-[11px] font-medium" data-cam="torsen">Rear Torsen</button>
         </div>
       </div>
 
       <!-- RPM Control -->
       <div>
         <div class="flex justify-between items-center text-xs mb-1">
-          <span class="text-slate-700 font-medium">Engine Speed</span>
+          <span class="text-slate-700 font-medium">Target Speed</span>
           <span id="lbl-rpm" class="mono text-red-600 font-semibold">1200 RPM</span>
         </div>
         <input id="slider-rpm" type="range" min="0" max="7000" step="50" value="1200" class="w-full" />
@@ -214,7 +219,7 @@
           <span class="text-slate-700 font-medium">Slow-Mo Scale</span>
           <span id="lbl-timescale" class="mono text-sky-700 font-semibold">0.06×</span>
         </div>
-        <input id="slider-timescale" type="range" min="0.01" max="1.0" step="0.01" value="0.06" class="w-full" />
+        <input id="slider-timescale" type="range" min="0.02" max="1.0" step="0.01" value="0.06" class="w-full" />
       </div>
 
       <!-- Assembly Toggles -->
@@ -284,7 +289,6 @@
       crankRadius: 0.464,
       rodLength: 1.44,
       cylCount: 5,
-      // 5 cylinders along -X axis
       cylX: [-4.20, -3.32, -2.44, -1.56, -0.68],
       // Authentic 1-2-4-5-3 firing order across 720° 4-stroke cycle
       firingOffsetDeg: [0, 144, 576, 288, 432],
@@ -293,7 +297,7 @@
       camY: 3.06,
       camZ: 0.34,
       shaftDist: 0.96,       // Exact center distance between upper input & lower output shafts
-      finalDrive: 3.89,      // Quattro final drive ratio to CV flange
+      finalDrive: 3.89,
       gearRatios: {
         'N': 0.0,
         '1': 3.40,
@@ -307,16 +311,24 @@
     };
 
     const state = {
-      rpm: 1200,
+      targetRPM: 1200,
+      currentRPM: 1200,
       timeScale: 0.06,
       playing: true,
-      crankAngleDeg: 0,
+      crankAngleRad: 0,
       outputAngleRad: 0,
+      outputOmega: 0,
       selectedGear: '1',
       audioEnabled: false,
-      harnessMode: 'half', // Default Half Cut matching the museum cutaway photo
-      cameraTargetPos: null,
-      cameraTargetLook: null
+      harnessMode: 'full',
+      // Smooth cubic camera transition state (zero per-frame allocations)
+      camTransitioning: false,
+      camStartTime: 0,
+      camDuration: 0.75,
+      camStartPos: new THREE.Vector3(),
+      camStartLook: new THREE.Vector3(),
+      camEndPos: new THREE.Vector3(),
+      camEndLook: new THREE.Vector3()
     };
 
     // =========================================================================
@@ -326,17 +338,16 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#F2EDE4'); // Warm Ivory museum backdrop
 
-    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.005, 5000);
-    // Default framing: Hero close-up on the twisting helical gears + side CV flange
-    const DEFAULT_CAM_POS = new THREE.Vector3(2.85, 0.85, 5.45);
-    const DEFAULT_CAM_LOOK = new THREE.Vector3(3.15, -0.35, 0.10);
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.005, 5000);
+    const DEFAULT_CAM_POS = new THREE.Vector3(1.15, 1.85, 11.4);
+    const DEFAULT_CAM_LOOK = new THREE.Vector3(0.95, 0.25, 0.0);
     camera.position.copy(DEFAULT_CAM_POS);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.10;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
@@ -351,15 +362,15 @@
     controls.dampingFactor = 0.06;
     controls.minDistance = 0.05;
     controls.maxDistance = 500;
-    controls.zoomSpeed = 1.4;
+    controls.zoomSpeed = 1.35;
     controls.panSpeed = 0.9;
     controls.target.copy(DEFAULT_CAM_LOOK);
     controls.update();
 
     // Gallery Studio Lighting
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xdbe4ee, 0.90));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdbe4ee, 0.92));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.95);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
     keyLight.position.set(8, 12, 14);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -379,16 +390,22 @@
     // =========================================================================
     const mat = {
       castAluminum: new THREE.MeshStandardMaterial({
-        color: 0xdde3ea, metalness: 0.84, roughness: 0.28
+        color: 0xdbe2ea, metalness: 0.84, roughness: 0.27
+      }),
+      castSump: new THREE.MeshStandardMaterial({
+        color: 0xcad3de, metalness: 0.80, roughness: 0.32
       }),
       machinedChrome: new THREE.MeshStandardMaterial({
-        color: 0xf4f7fb, metalness: 0.96, roughness: 0.10
+        color: 0xf5f8fc, metalness: 0.96, roughness: 0.09
       }),
       hardenedSteel: new THREE.MeshStandardMaterial({
         color: 0x526071, metalness: 0.92, roughness: 0.20
       }),
+      forgedSteel: new THREE.MeshStandardMaterial({
+        color: 0x627082, metalness: 0.90, roughness: 0.23
+      }),
       darkSteel: new THREE.MeshStandardMaterial({
-        color: 0x283344, metalness: 0.90, roughness: 0.26
+        color: 0x283344, metalness: 0.90, roughness: 0.25
       }),
       goldenBrass: new THREE.MeshStandardMaterial({
         color: 0xdca43b, metalness: 0.94, roughness: 0.18
@@ -398,23 +415,26 @@
       }),
       glassHarness: new THREE.MeshPhysicalMaterial({
         color: 0xf4f9ff,
-        transmission: 0.92,
+        transmission: 0.93,
         opacity: 1.0,
         transparent: true,
-        roughness: 0.06,
-        metalness: 0.04,
-        ior: 1.5,
-        thickness: 0.35,
+        roughness: 0.055,
+        metalness: 0.03,
+        ior: 1.49,
+        thickness: 0.28,
         clearcoat: 1.0,
         clearcoatRoughness: 0.04,
-        envMapIntensity: 1.65,
+        envMapIntensity: 1.6,
         depthWrite: false,
         side: THREE.FrontSide
       }),
-      glassRimBlue: new THREE.LineBasicMaterial({
-        color: 0x3b82f6,
+      glassCutEdge: new THREE.MeshPhysicalMaterial({
+        color: 0x93c5fd,
         transparent: true,
-        opacity: 0.34
+        opacity: 0.55,
+        roughness: 0.12,
+        metalness: 0.1,
+        depthWrite: false
       }),
       cylinderSleeve: new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
@@ -422,15 +442,17 @@
         roughness: 0.08,
         metalness: 0.04,
         transparent: true,
-        opacity: 0.42,
+        opacity: 0.40,
         side: THREE.DoubleSide,
         depthWrite: false
       })
     };
 
     // =========================================================================
-    // 4. PROCEDURAL TRUE 3D TWISTED HELICAL GEAR GENERATOR (AXIS = X)
+    // 4. PROCEDURAL GEOMETRY GENERATORS
     // =========================================================================
+
+    // 4A. True 3D Twisted Helical Gear Generator (Axis = X)
     function createHelicalGearGeometry(teeth, pitchRadius, width, helixAngleRad, innerRadius = 0.11, slices = 12) {
       const moduleVal = (2 * pitchRadius) / teeth;
       const addendum = Math.min(0.055, moduleVal * 0.95);
@@ -438,7 +460,6 @@
       const rOuter = pitchRadius + addendum;
       const rRoot = Math.max(innerRadius + 0.03, pitchRadius - dedendum);
 
-      // 4 profile points per tooth around the circumference
       const ptsPerTooth = 4;
       const numRingPts = teeth * ptsPerTooth;
       const baseAngles = [];
@@ -447,7 +468,6 @@
       for (let t = 0; t < teeth; t++) {
         const a0 = (t / teeth) * Math.PI * 2;
         const step = (Math.PI * 2) / teeth;
-        // Root start -> Tip start -> Tip end -> Root end (involute-like trapezoidal flank)
         baseAngles.push(a0, a0 + step * 0.20, a0 + step * 0.48, a0 + step * 0.68);
         baseRadii.push(rRoot, rOuter, rOuter, rRoot);
       }
@@ -455,7 +475,6 @@
       const positions = [];
       const indices = [];
 
-      // Helper to push a vertex (x along gear axis, y/z in radial plane)
       function addSliceRing(xPos, twistRad, radiusOverride = null) {
         const startIdx = positions.length / 3;
         for (let i = 0; i < numRingPts; i++) {
@@ -466,7 +485,6 @@
         return startIdx;
       }
 
-      // 1) Outer twisted helical tooth surface rings
       const outerRingStarts = [];
       for (let s = 0; s <= slices; s++) {
         const t = s / slices;
@@ -480,21 +498,15 @@
         const rB = outerRingStarts[s + 1];
         for (let i = 0; i < numRingPts; i++) {
           const next = (i + 1) % numRingPts;
-          const a = rA + i;
-          const b = rA + next;
-          const c = rB + next;
-          const d = rB + i;
-          indices.push(a, b, c, a, c, d);
+          indices.push(rA + i, rA + next, rB + next, rA + i, rB + next, rB + i);
         }
       }
 
-      // 2) Inner bore rings (front and back)
       const twistFront = (-width * 0.5 / pitchRadius) * Math.tan(helixAngleRad);
       const twistBack  = ( width * 0.5 / pitchRadius) * Math.tan(helixAngleRad);
       const innerFront = addSliceRing(-width * 0.5, twistFront, innerRadius);
       const innerBack  = addSliceRing( width * 0.5, twistBack,  innerRadius);
 
-      // Inner bore wall
       for (let i = 0; i < numRingPts; i++) {
         const next = (i + 1) % numRingPts;
         indices.push(
@@ -503,17 +515,14 @@
         );
       }
 
-      // 3) Front (-width/2) and Back (+width/2) annular end caps
       const outerFront = outerRingStarts[0];
       const outerBack  = outerRingStarts[slices];
       for (let i = 0; i < numRingPts; i++) {
         const next = (i + 1) % numRingPts;
-        // Front cap (-X normal)
         indices.push(
           innerFront + i, innerFront + next, outerFront + next,
           innerFront + i, outerFront + next, outerFront + i
         );
-        // Back cap (+X normal)
         indices.push(
           innerBack + i, outerBack + next, innerBack + next,
           innerBack + i, outerBack + i, outerBack + next
@@ -527,21 +536,190 @@
       return geo;
     }
 
-    // Helper for glass cutaway parts with subtle crisp blue-tinted rim lines
-    function addGlassPart(parent, geometry, pos, rot = null) {
-      const mesh = new THREE.Mesh(geometry, mat.glassHarness);
-      mesh.position.copy(pos);
-      if (rot) mesh.rotation.copy(rot);
-      mesh.renderOrder = 3;
-      parent.add(mesh);
+    // 4B. Smooth Rounded Rectangle Shape Helper (for Glass Engine Harness)
+    function createRoundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const hw = w / 2, hh = h / 2;
+      const rad = Math.min(r, hw * 0.9, hh * 0.9);
+      s.moveTo(-hw + rad, -hh);
+      s.lineTo(hw - rad, -hh);
+      s.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+      s.lineTo(hw, hh - rad);
+      s.quadraticCurveTo(hw, hh, hw - rad, hh);
+      s.lineTo(-hw + rad, hh);
+      s.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+      s.lineTo(-hw, -hh + rad);
+      s.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
+      return s;
+    }
 
-      const edges = new THREE.EdgesGeometry(geometry, 28);
-      const line = new THREE.LineSegments(edges, mat.glassRimBlue);
-      line.position.copy(pos);
-      if (rot) line.rotation.copy(rot);
-      line.renderOrder = 4;
-      parent.add(line);
-      return mesh;
+    // 4C. Smooth Teardrop Forged Crankshaft Counterweight Web (Zero Sharp Rectangles)
+    function createCrankWebGeometry() {
+      const shape = new THREE.Shape();
+      const rPin = 0.22;
+      const rCounter = 0.56;
+      const yPin = SPEC.crankRadius; // +0.464
+
+      // Smooth teardrop/fan profile: upper circular arc around crankpin, tangent curves to wide lower counterweight fan
+      shape.absarc(0, yPin, rPin, 0, Math.PI, false);
+      shape.quadraticCurveTo(-0.34, 0.14, -rCounter * Math.sin(0.85), -rCounter * Math.cos(0.85));
+      shape.absarc(0, 0, rCounter, Math.PI + 0.72, Math.PI * 2 - 0.72, false);
+      shape.quadraticCurveTo(0.34, 0.14, rPin, yPin);
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.085,
+        bevelEnabled: true,
+        bevelSegments: 5,
+        steps: 1,
+        bevelSize: 0.020,
+        bevelThickness: 0.022
+      });
+      // Rotate so extrusion thickness is along X-axis and profile is in Y-Z plane
+      geo.translate(0, 0, -0.0425);
+      geo.rotateY(Math.PI / 2);
+      return geo;
+    }
+
+    // 4D. Smooth Parametric Lofted 3D Glass Transmission Shell (48 Axial Rings)
+    //     Mathematically computes vertical stadium/oval cross-sections wrapping BOTH
+    //     upper input gears & lower layshaft gears + shift forks + rear Torsen with +0.12 clearance
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function getTransmissionEnvelope(x) {
+      // Returns { yTop, yBot, zPos, zNeg } with guaranteed +0.12 radial clearance
+      // 1) Bellhousing dome (x: -0.08 .. 1.05): wraps flywheel (r=0.88) & clutch
+      // 2) Gear stack (x: 1.05 .. 5.55): wraps upper shaft (y=0, r up to 0.62) + lower shaft (y=-0.96, r up to 0.80) + selector rail (z=-0.88)
+      // 3) Rear Torsen dome (x: 5.55 .. 6.65): tapers smoothly into rounded dome centered at y=-0.08, r=0.66
+      const tBell = smoothstep(0.35, 1.35, x);
+      const tTorsen = smoothstep(5.35, 6.05, x);
+      const tDome = smoothstep(6.28, 6.72, x);
+
+      // Bellhousing envelope
+      const bellYTop = 1.04;
+      const bellYBot = -1.08;
+      const bellZ = 1.06;
+
+      // Gear stack envelope (tapers cleanly from 1st gear large lower wheel to 6th gear)
+      const gFrac = Math.max(0, Math.min(1, (x - 1.65) / (5.45 - 1.65)));
+      const gearYTop = 0.72 + gFrac * 0.06;       // 0.72 -> 0.78 (clears 6th gear r=0.62 + 0.16)
+      const gearYBot = -1.90 + gFrac * 0.24;      // -1.90 -> -1.66 (clears 1st gear -0.96-0.80=-1.76 + 0.14)
+      const gearZPos = 0.96 - gFrac * 0.16;       // +0.96 -> +0.80 (clears 1st gear + reverse idler)
+      const gearZNeg = -1.04 + gFrac * 0.14;      // -1.04 -> -0.90 (clears selector rail at -0.88)
+
+      // Rear Torsen envelope
+      const torYTop = 0.66;
+      const torYBot = -0.66;
+      const torZ = 0.66;
+
+      // Blend Bell -> Gear Stack -> Torsen
+      let yTop = THREE.MathUtils.lerp(bellYTop, gearYTop, tBell);
+      let yBot = THREE.MathUtils.lerp(bellYBot, gearYBot, tBell);
+      let zPos = THREE.MathUtils.lerp(bellZ, gearZPos, tBell);
+      let zNeg = THREE.MathUtils.lerp(-bellZ, gearZNeg, tBell);
+
+      yTop = THREE.MathUtils.lerp(yTop, torYTop, tTorsen);
+      yBot = THREE.MathUtils.lerp(yBot, torYBot, tTorsen);
+      zPos = THREE.MathUtils.lerp(zPos, torZ, tTorsen);
+      zNeg = THREE.MathUtils.lerp(zNeg, -torZ, tTorsen);
+
+      // Smoothly close rear dome around rear propshaft flange (r = 0.36)
+      if (tDome > 0) {
+        const domeScale = Math.sqrt(Math.max(0.18, 1 - tDome * tDome * 0.76));
+        const yMid = (yTop + yBot) * 0.5;
+        yTop = yMid + (yTop - yMid) * domeScale;
+        yBot = yMid + (yBot - yMid) * domeScale;
+        zPos *= domeScale;
+        zNeg *= domeScale;
+      }
+
+      // Smooth slight front flare lip at x = -0.08
+      const tFront = smoothstep(-0.12, 0.15, x);
+      const frontScale = 0.94 + 0.06 * tFront;
+      const yC = (yTop + yBot) * 0.5;
+      return {
+        yTop: yC + (yTop - yC) * frontScale,
+        yBot: yC + (yBot - yC) * frontScale,
+        zPos: zPos * frontScale,
+        zNeg: zNeg * frontScale
+      };
+    }
+
+    function createLoftedTransmissionGlass(isHalfCut = false) {
+      const slices = 52;
+      const segs = isHalfCut ? 28 : 48;
+      const xStart = -0.08;
+      const xEnd = 6.72;
+
+      const positions = [];
+      const indices = [];
+      const cutEdgeTopPts = [];
+      const cutEdgeBotPts = [];
+
+      // For Full Glass: angle 0..2PI. For Half Cut: angle PI/2..3PI/2 (-Z hemisphere, open on +Z viewer side)
+      const aStart = isHalfCut ? Math.PI * 0.5 : 0;
+      const aSpan  = isHalfCut ? Math.PI : Math.PI * 2;
+
+      for (let s = 0; s <= slices; s++) {
+        const u = s / slices;
+        const x = THREE.MathUtils.lerp(xStart, xEnd, u);
+        const env = getTransmissionEnvelope(x);
+
+        const yMid = (env.yTop + env.yBot) * 0.5;
+        const yRad = (env.yTop - env.yBot) * 0.5;
+        const zMid = (env.zPos + env.zNeg) * 0.5;
+        const zRad = (env.zPos - env.zNeg) * 0.5;
+
+        for (let j = 0; j <= segs; j++) {
+          const v = j / segs;
+          const a = aStart + v * aSpan;
+          // Superellipse (n = 2.35) creates a sleek vertical stadium/oval cross-section
+          const ca = Math.cos(a);
+          const sa = Math.sin(a);
+          const signC = Math.sign(ca);
+          const signS = Math.sign(sa);
+          const z = zMid + signC * Math.pow(Math.abs(ca), 0.88) * zRad;
+          const y = yMid + signS * Math.pow(Math.abs(sa), 0.88) * yRad;
+          positions.push(x, y, z);
+
+          if (isHalfCut && j === 0) cutEdgeTopPts.push(new THREE.Vector3(x, y, z));
+          if (isHalfCut && j === segs) cutEdgeBotPts.push(new THREE.Vector3(x, y, z));
+        }
+      }
+
+      const ringStride = segs + 1;
+      for (let s = 0; s < slices; s++) {
+        for (let j = 0; j < segs; j++) {
+          const a = s * ringStride + j;
+          const b = a + 1;
+          const c = (s + 1) * ringStride + j + 1;
+          const d = (s + 1) * ringStride + j;
+          indices.push(a, d, c, a, c, b);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+
+      const group = new THREE.Group();
+      const shell = new THREE.Mesh(geo, mat.glassHarness);
+      shell.renderOrder = 3;
+      group.add(shell);
+
+      // Polished subtle blue-tinted cutaway rim tubes along the Half-Cut opening
+      if (isHalfCut) {
+        [cutEdgeTopPts, cutEdgeBotPts].forEach(pts => {
+          const curve = new THREE.CatmullRomCurve3(pts);
+          const rim = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.018, 8, false), mat.glassCutEdge);
+          rim.renderOrder = 4;
+          group.add(rim);
+        });
+      }
+      return group;
     }
 
     // =========================================================================
@@ -561,39 +739,39 @@
       glassHardware: new THREE.Group()
     };
     Object.values(groups).forEach(g => rootGroup.add(g));
-    groups.glassFull.visible = false; // Half Cut is default
+    groups.glassFull.visible = true;  // Full Glass default so user immediately sees perfect fit
+    groups.glassHalf.visible = false;
 
     // =========================================================================
-    // 6. LEFT SIDE (-X): 2.5L INLINE-5 ENGINE (EA855 SPECS)
+    // 6. LEFT SIDE (-X): 2.5L INLINE-5 ENGINE (SMOOTH ORGANIC LOWER END)
     // =========================================================================
     const crankshaftGroup = new THREE.Group();
     groups.engine.add(crankshaftGroup);
 
-    // Main Journals along X
+    // Machined Cylindrical Main Journals along X
     const journalX = [-4.64, -3.76, -2.88, -2.00, -1.12, -0.24];
-    const mainJournalGeo = new THREE.CylinderGeometry(0.155, 0.155, 0.24, 24).rotateZ(Math.PI / 2);
+    const mainJournalGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.26, 28).rotateZ(Math.PI / 2);
     journalX.forEach(x => {
       const m = new THREE.Mesh(mainJournalGeo, mat.machinedChrome);
       m.position.x = x;
       crankshaftGroup.add(m);
     });
 
-    // Front Harmonic Damper (-X end)
+    // Smooth Rounded Front Harmonic Damper (-X end)
     const damper = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.42, 0.42, 0.18, 32).rotateZ(Math.PI / 2),
+      new THREE.CylinderGeometry(0.42, 0.42, 0.18, 36).rotateZ(Math.PI / 2),
       mat.darkSteel
     );
     damper.position.x = -4.92;
     crankshaftGroup.add(damper);
 
-    // 5 Crank Throws & Counterweights
-    const pinGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.28, 20).rotateZ(Math.PI / 2);
-    const webGeo = new THREE.BoxGeometry(0.11, 0.82, 0.50);
+    // 5 Crank Throws with Smooth Teardrop Forged Counterweight Webs
+    const pinGeo = new THREE.CylinderGeometry(0.132, 0.132, 0.28, 24).rotateZ(Math.PI / 2);
+    const crankWebGeo = createCrankWebGeometry();
 
     for (let i = 0; i < SPEC.cylCount; i++) {
       const throwGroup = new THREE.Group();
       throwGroup.position.x = SPEC.cylX[i];
-      // Rotate around X-axis for crankpin phasing
       throwGroup.rotation.x = THREE.MathUtils.degToRad(SPEC.crankThrowDeg[i]);
 
       const pin = new THREE.Mesh(pinGeo, mat.machinedChrome);
@@ -601,15 +779,15 @@
       throwGroup.add(pin);
 
       [-0.21, 0.21].forEach(dx => {
-        const web = new THREE.Mesh(webGeo, mat.hardenedSteel);
-        web.position.set(dx, SPEC.crankRadius * 0.2, 0);
+        const web = new THREE.Mesh(crankWebGeo, mat.forgedSteel);
+        web.position.x = dx;
         throwGroup.add(web);
       });
 
       crankshaftGroup.add(throwGroup);
     }
 
-    // Flywheel & Clutch at x = 0.08 coupling Engine to Transmission
+    // Flywheel & Clutch at x = 0.06 coupling Engine to Transmission
     const flywheel = new THREE.Mesh(
       createHelicalGearGeometry(48, 0.82, 0.14, 0, 0.16, 2),
       mat.darkSteel
@@ -618,22 +796,78 @@
     crankshaftGroup.add(flywheel);
 
     const clutchCover = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.65, 0.65, 0.18, 32).rotateZ(Math.PI / 2),
+      new THREE.CylinderGeometry(0.65, 0.65, 0.18, 36).rotateZ(Math.PI / 2),
       mat.castAluminum
     );
     clutchCover.position.x = 0.20;
     crankshaftGroup.add(clutchCover);
 
-    // Pistons, H-Beam Connecting Rods, Sleeves & Combustion FX
+    // Sculpted Organic Cast-Aluminum Lower Crankcase Skirt, Rounded Bearing Arches & Curved Oil Sump
+    // (Zero sharp rectangles below the pistons!)
+    const sumpShape = new THREE.Shape();
+    sumpShape.moveTo(-0.74, -0.44);
+    sumpShape.quadraticCurveTo(-0.76, -0.92, -0.58, -1.16);
+    sumpShape.quadraticCurveTo(-0.34, -1.36, 0.0, -1.38);
+    sumpShape.quadraticCurveTo(0.34, -1.36, 0.58, -1.16);
+    sumpShape.quadraticCurveTo(0.76, -0.92, 0.74, -0.44);
+    sumpShape.lineTo(0.62, -0.44);
+    sumpShape.quadraticCurveTo(0.60, -0.92, 0.44, -1.08);
+    sumpShape.quadraticCurveTo(0.24, -1.22, 0.0, -1.24);
+    sumpShape.quadraticCurveTo(-0.24, -1.22, -0.44, -1.08);
+    sumpShape.quadraticCurveTo(-0.60, -0.92, -0.62, -0.44);
+    sumpShape.closePath();
+
+    const sumpGeo = new THREE.ExtrudeGeometry(sumpShape, {
+      depth: 4.56,
+      bevelEnabled: true,
+      bevelSegments: 5,
+      steps: 1,
+      bevelSize: 0.045,
+      bevelThickness: 0.06
+    });
+    sumpGeo.translate(0, 0, -2.28);
+    sumpGeo.rotateY(Math.PI / 2);
+    const oilSump = new THREE.Mesh(sumpGeo, mat.castSump);
+    oilSump.position.x = -2.44;
+    groups.engine.add(oilSump);
+
+    // Subtle Curved Cooling Ribs underneath the rounded oil sump
+    for (let r = -2; r <= 2; r++) {
+      const rib = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.022, 4.15, 6, 12).rotateZ(Math.PI / 2),
+        mat.castAluminum
+      );
+      const zOff = r * 0.16;
+      const yCurve = -1.40 + (zOff * zOff) * 0.42;
+      rib.position.set(-2.44, yCurve, zOff);
+      groups.engine.add(rib);
+    }
+
+    // 6 Rounded Cast-Aluminum Main Bearing Arch Bulkheads
+    const archGeo = new THREE.TorusGeometry(0.23, 0.055, 12, 24, Math.PI).rotateY(Math.PI / 2);
+    journalX.forEach(x => {
+      const arch = new THREE.Mesh(archGeo, mat.castAluminum);
+      arch.position.set(x, -0.02, 0);
+      arch.rotation.x = Math.PI;
+      groups.engine.add(arch);
+    });
+
+    // Pistons, Smooth Forged Connecting Rods, Glass Sleeves & Combustion FX
     const pistons = [];
     const conRods = [];
     const combustionMeshes = [];
     const sparkMeshes = [];
 
-    const pistonCrownGeo = new THREE.CylinderGeometry(SPEC.boreRadius - 0.015, SPEC.boreRadius - 0.015, 0.34, 28);
-    const pistonRingGeo = new THREE.TorusGeometry(SPEC.boreRadius - 0.01, 0.012, 8, 28).rotateX(Math.PI / 2);
-    const wristPinGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.62, 16).rotateZ(Math.PI / 2);
-    const sleeveGeo = new THREE.CylinderGeometry(SPEC.boreRadius, SPEC.boreRadius, 1.52, 28, 1, true);
+    const pistonCrownGeo = new THREE.CylinderGeometry(SPEC.boreRadius - 0.015, SPEC.boreRadius - 0.015, 0.34, 32);
+    const pistonRingGeo = new THREE.TorusGeometry(SPEC.boreRadius - 0.01, 0.012, 8, 32).rotateX(Math.PI / 2);
+    const wristPinGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.62, 18).rotateZ(Math.PI / 2);
+    const sleeveGeo = new THREE.CylinderGeometry(SPEC.boreRadius, SPEC.boreRadius, 1.52, 32, 1, true);
+
+    // Smooth Tapered Forged Connecting Rod Shank (Zero Sharp Boxes)
+    const rodShankGeo = new THREE.CylinderGeometry(0.048, 0.072, SPEC.rodLength - 0.24, 16);
+    const rodSmallEndGeo = new THREE.CylinderGeometry(0.115, 0.115, 0.19, 20).rotateZ(Math.PI / 2);
+    const rodBigEndGeo = new THREE.CylinderGeometry(0.21, 0.21, 0.22, 24).rotateZ(Math.PI / 2);
+    const rodBoltGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.18, 10);
 
     for (let i = 0; i < SPEC.cylCount; i++) {
       const x = SPEC.cylX[i];
@@ -653,19 +887,28 @@
       groups.engine.add(pGroup);
       pistons.push(pGroup);
 
-      // Connecting Rod (pivots in Y-Z plane around X-axis)
+      // Smooth Forged Connecting Rod
       const rodGroup = new THREE.Group();
       rodGroup.position.x = x;
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.09, SPEC.rodLength - 0.22, 0.11), mat.hardenedSteel);
-      beam.position.y = -SPEC.rodLength / 2;
-      rodGroup.add(beam);
 
-      const bigEnd = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.20, 0.20, 0.22, 20).rotateZ(Math.PI / 2),
-        mat.hardenedSteel
-      );
+      const smallEnd = new THREE.Mesh(rodSmallEndGeo, mat.forgedSteel);
+      rodGroup.add(smallEnd);
+
+      const shank = new THREE.Mesh(rodShankGeo, mat.forgedSteel);
+      shank.position.y = -SPEC.rodLength / 2;
+      rodGroup.add(shank);
+
+      const bigEnd = new THREE.Mesh(rodBigEndGeo, mat.forgedSteel);
       bigEnd.position.y = -SPEC.rodLength;
       rodGroup.add(bigEnd);
+
+      // Big-End Bearing Cap Bolts
+      [-0.17, 0.17].forEach(dz => {
+        const bolt = new THREE.Mesh(rodBoltGeo, mat.machinedChrome);
+        bolt.position.set(0, -SPEC.rodLength - 0.04, dz);
+        rodGroup.add(bolt);
+      });
+
       groups.engine.add(rodGroup);
       conRods.push(rodGroup);
 
@@ -676,7 +919,7 @@
 
       // Combustion Glow Volume
       const combMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(SPEC.boreRadius - 0.025, SPEC.boreRadius - 0.025, 1.0, 20),
+        new THREE.CylinderGeometry(SPEC.boreRadius - 0.025, SPEC.boreRadius - 0.025, 1.0, 24),
         new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.16, depthWrite: false })
       );
       combMesh.position.x = x;
@@ -685,7 +928,7 @@
 
       // Spark Flash at TDC
       const sparkFlash = new THREE.Mesh(
-        new THREE.SphereGeometry(0.14, 10, 10),
+        new THREE.SphereGeometry(0.14, 12, 12),
         new THREE.MeshBasicMaterial({ color: 0xffedd5, transparent: true, opacity: 0.0, depthWrite: false })
       );
       sparkFlash.position.set(x, SPEC.headDeckY - 0.06, 0);
@@ -693,7 +936,7 @@
       sparkMeshes.push(sparkFlash);
     }
 
-    // DOHC 20-Valve Valvetrain (Camshafts along X)
+    // DOHC 20-Valve Valvetrain (Camshafts along X + 20 Cam Lobes)
     const intakeCamGroup = new THREE.Group();
     intakeCamGroup.position.set(-2.44, SPEC.camY, -SPEC.camZ);
     groups.valvetrain.add(intakeCamGroup);
@@ -702,7 +945,7 @@
     exhaustCamGroup.position.set(-2.44, SPEC.camY, SPEC.camZ);
     groups.valvetrain.add(exhaustCamGroup);
 
-    const camRodGeo = new THREE.CylinderGeometry(0.06, 0.06, 4.6, 18).rotateZ(Math.PI / 2);
+    const camRodGeo = new THREE.CylinderGeometry(0.06, 0.06, 4.6, 20).rotateZ(Math.PI / 2);
     intakeCamGroup.add(new THREE.Mesh(camRodGeo, mat.machinedChrome));
     exhaustCamGroup.add(new THREE.Mesh(camRodGeo, mat.machinedChrome));
 
@@ -714,14 +957,35 @@
     exCamGear.position.x = 2.22;
     exhaustCamGroup.add(exCamGear);
 
+    // Egg-shaped Cam Lobes on both camshafts
+    const lobeShape = new THREE.Shape();
+    lobeShape.absarc(0, 0, 0.095, 0, Math.PI, false);
+    lobeShape.quadraticCurveTo(-0.095, -0.14, 0, -0.165);
+    lobeShape.quadraticCurveTo(0.095, -0.14, 0.095, 0);
+    const lobeGeo = new THREE.ExtrudeGeometry(lobeShape, { depth: 0.07, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2 });
+    lobeGeo.translate(0, 0, -0.035);
+    lobeGeo.rotateY(Math.PI / 2);
+
     const valves = [];
-    const valveStemGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.60, 10);
-    const valveHeadGeo = new THREE.CylinderGeometry(0.11, 0.04, 0.05, 14);
-    const springGeo = new THREE.CylinderGeometry(0.072, 0.072, 0.32, 12, 5, true);
+    const valveStemGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.60, 12);
+    const valveHeadGeo = new THREE.CylinderGeometry(0.11, 0.04, 0.05, 16);
+    const springGeo = new THREE.CylinderGeometry(0.072, 0.072, 0.32, 14, 5, true);
 
     for (let i = 0; i < SPEC.cylCount; i++) {
       const x = SPEC.cylX[i];
+      const localX = x - (-2.44);
       [-0.16, 0.16].forEach(dx => {
+        // Add phased cam lobes
+        const inLobe = new THREE.Mesh(lobeGeo, mat.hardenedSteel);
+        inLobe.position.x = localX + dx;
+        inLobe.rotation.x = THREE.MathUtils.degToRad((SPEC.firingOffsetDeg[i] + 450) * 0.5);
+        intakeCamGroup.add(inLobe);
+
+        const exLobe = new THREE.Mesh(lobeGeo, mat.hardenedSteel);
+        exLobe.position.x = localX + dx;
+        exLobe.rotation.x = THREE.MathUtils.degToRad((SPEC.firingOffsetDeg[i] + 270) * 0.5);
+        exhaustCamGroup.add(exLobe);
+
         [
           { type: 'intake', z: -0.22, tiltX: -0.22 },
           { type: 'exhaust', z: 0.22, tiltX: 0.22 }
@@ -750,28 +1014,25 @@
     }
 
     // =========================================================================
-    // 7. RIGHT SIDE (+X): REPLICATED CUTAWAY QUATTRO HELICAL-GEAR TRANSMISSION
+    // 7. RIGHT SIDE (+X): CUTAWAY QUATTRO HELICAL-GEAR TRANSMISSION
     // =========================================================================
     const transGroup = groups.transmission;
 
-    // Upper Input / Main Shaft (y = 0, z = 0)
     const inputShaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.115, 0.115, 5.45, 24).rotateZ(Math.PI / 2),
+      new THREE.CylinderGeometry(0.115, 0.115, 5.45, 28).rotateZ(Math.PI / 2),
       mat.machinedChrome
     );
     inputShaft.position.set(2.90, 0, 0);
     transGroup.add(inputShaft);
 
-    // Lower Output / Pinion Shaft (y = -0.96, z = 0)
     const lowerShaftY = -SPEC.shaftDist;
     const outputShaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.11, 0.11, 4.45, 24).rotateZ(Math.PI / 2),
+      new THREE.CylinderGeometry(0.11, 0.11, 4.45, 28).rotateZ(Math.PI / 2),
       mat.machinedChrome
     );
     outputShaft.position.set(3.45, lowerShaftY, 0);
     transGroup.add(outputShaft);
 
-    // Front Pinion Bevel Gear on lower shaft driving the Side Differential
     const diffPinion = new THREE.Mesh(
       createHelicalGearGeometry(14, 0.24, 0.28, THREE.MathUtils.degToRad(-24), 0.11, 8),
       mat.hardenedSteel
@@ -779,8 +1040,7 @@
     diffPinion.position.set(1.22, lowerShaftY, 0);
     transGroup.add(diffPinion);
 
-    // 6 Closely-Packed Forward Helical Gear Pairs + Reverse
-    // Exact center distance: rIn + rOut = 0.96; Opposite helix angles (+26° vs -26°)
+    // 6 Closely-Packed Forward Helical Gear Pairs (Opposite +26° / -26° Helix Angles)
     const HELIX_RAD = THREE.MathUtils.degToRad(26);
     const gearPairsDef = [
       { key: '1', x: 2.02, rIn: 0.220, rOut: 0.740, tIn: 14, tOut: 47, w: 0.25 },
@@ -795,7 +1055,6 @@
     const outputHelicalGears = [];
 
     gearPairsDef.forEach(gp => {
-      // Upper input helical gear (+26° twist)
       const gIn = new THREE.Mesh(
         createHelicalGearGeometry(gp.tIn, gp.rIn, gp.w, HELIX_RAD, 0.115, 12),
         mat.hardenedSteel
@@ -804,17 +1063,14 @@
       transGroup.add(gIn);
       inputHelicalGears.push({ mesh: gIn, ratio: 1.0 });
 
-      // Lower output helical gear (-26° opposite twist so teeth interlock cleanly)
       const gOut = new THREE.Mesh(
         createHelicalGearGeometry(gp.tOut, gp.rOut, gp.w, -HELIX_RAD, 0.11, 12),
         mat.hardenedSteel
       );
       gOut.position.set(gp.x, lowerShaftY, 0);
       transGroup.add(gOut);
-      // Meshed free-wheeling speed ratio = -tIn / tOut
       outputHelicalGears.push({ mesh: gOut, ratio: -gp.tIn / gp.tOut });
 
-      // Gleaming Golden-Brass Synchronizer Blocker Ring beside each lower gear
       const synchroOffset = (gp.key === '1' || gp.key === '3' || gp.key === '5') ? 0.15 : -0.15;
       const synchroRing = new THREE.Mesh(
         createHelicalGearGeometry(30, Math.min(0.32, gp.rOut * 0.65), 0.065, 0, 0.18, 2),
@@ -826,39 +1082,29 @@
     });
 
     // Reverse Gear Pair + Idler at x = 5.38
-    const revIn = new THREE.Mesh(
-      createHelicalGearGeometry(15, 0.24, 0.22, 0, 0.115, 2),
-      mat.darkSteel
-    );
+    const revIn = new THREE.Mesh(createHelicalGearGeometry(15, 0.24, 0.22, 0, 0.115, 2), mat.darkSteel);
     revIn.position.set(5.38, 0, 0);
     transGroup.add(revIn);
     inputHelicalGears.push({ mesh: revIn, ratio: 1.0 });
 
-    const revOut = new THREE.Mesh(
-      createHelicalGearGeometry(32, 0.50, 0.22, 0, 0.11, 2),
-      mat.darkSteel
-    );
+    const revOut = new THREE.Mesh(createHelicalGearGeometry(32, 0.50, 0.22, 0, 0.11, 2), mat.darkSteel);
     revOut.position.set(5.38, lowerShaftY, 0);
     transGroup.add(revOut);
     outputHelicalGears.push({ mesh: revOut, ratio: 15 / 32 });
 
-    const revIdler = new THREE.Mesh(
-      createHelicalGearGeometry(14, 0.22, 0.22, 0, 0.06, 2),
-      mat.goldenBrass
-    );
+    const revIdler = new THREE.Mesh(createHelicalGearGeometry(14, 0.22, 0.22, 0, 0.06, 2), mat.goldenBrass);
     revIdler.position.set(5.38, -0.48, 0.34);
     transGroup.add(revIdler);
 
-    // 3 Sliding Dog-Clutch Synchronizer Sleeves & Shift Forks (1-2, 3-4, 5-6)
+    // 3 Sliding Dog-Clutch Synchronizer Sleeves & Shift Forks
     const synchroHubs = [
       { id: '12', restX: 2.30, leftGear: '1', rightGear: '2', leftX: 2.18, rightX: 2.42 },
       { id: '34', restX: 3.44, leftGear: '3', rightGear: '4', leftX: 3.32, rightX: 3.56 },
       { id: '56', restX: 4.58, leftGear: '5', rightGear: '6', leftX: 4.46, rightX: 4.70 }
     ];
 
-    // Horizontal Steel Selector Rail behind the shafts
     const selectorRail = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.045, 0.045, 3.6, 16).rotateZ(Math.PI / 2),
+      new THREE.CylinderGeometry(0.045, 0.045, 3.6, 18).rotateZ(Math.PI / 2),
       mat.machinedChrome
     );
     selectorRail.position.set(3.45, -0.32, -0.78);
@@ -869,62 +1115,36 @@
       const sleeveGroup = new THREE.Group();
       sleeveGroup.position.set(hub.restX, lowerShaftY, 0);
 
-      // Radially-grooved synchronizer sleeve
-      const bodyL = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.32, 0.07, 28).rotateZ(Math.PI / 2),
-        mat.machinedChrome
-      );
+      const bodyL = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.07, 28).rotateZ(Math.PI / 2), mat.machinedChrome);
       bodyL.position.x = -0.055;
       sleeveGroup.add(bodyL);
 
-      const groove = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.27, 0.27, 0.06, 28).rotateZ(Math.PI / 2),
-        mat.darkSteel
-      );
+      const groove = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.06, 28).rotateZ(Math.PI / 2), mat.darkSteel);
       sleeveGroup.add(groove);
 
-      const bodyR = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.32, 0.07, 28).rotateZ(Math.PI / 2),
-        mat.machinedChrome
-      );
+      const bodyR = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.07, 28).rotateZ(Math.PI / 2), mat.machinedChrome);
       bodyR.position.x = 0.055;
       sleeveGroup.add(bodyR);
       transGroup.add(sleeveGroup);
 
-      // Machined Cast-Aluminum Shift Fork engaging the sleeve groove
       const forkGroup = new THREE.Group();
       forkGroup.position.set(hub.restX, 0, 0);
 
-      // Collar on selector rail
-      const railCollar = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.085, 0.085, 0.16, 16).rotateZ(Math.PI / 2),
-        mat.castAluminum
-      );
+      const railCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 18).rotateZ(Math.PI / 2), mat.castAluminum);
       railCollar.position.set(0, -0.32, -0.78);
       forkGroup.add(railCollar);
 
-      // Arm reaching from selector rail to sleeve groove
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.64, 0.56), mat.castAluminum);
       arm.position.set(0, -0.64, -0.48);
       forkGroup.add(arm);
 
-      // Fork yoke hugging the groove
-      const yoke = new THREE.Mesh(
-        new THREE.TorusGeometry(0.30, 0.032, 10, 24, Math.PI * 1.25),
-        mat.castAluminum
-      );
+      const yoke = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.032, 10, 24, Math.PI * 1.25), mat.castAluminum);
       yoke.rotation.y = Math.PI / 2;
       yoke.position.set(0, lowerShaftY, 0);
       forkGroup.add(yoke);
 
       transGroup.add(forkGroup);
-
-      sleeves.push({
-        hub,
-        sleeveGroup,
-        forkGroup,
-        currentX: hub.restX
-      });
+      sleeves.push({ hub, sleeveGroup, forkGroup, currentX: hub.restX });
     });
 
     // =========================================================================
@@ -941,18 +1161,16 @@
 
     [1, -1].forEach(side => {
       const diffGroup = new THREE.Group();
-      diffGroup.position.set(1.15, -0.42, side * 0.92);
+      diffGroup.position.set(1.15, -0.42, side * 1.02);
       if (side === -1) diffGroup.rotation.y = Math.PI;
 
-      // Circular Cast-Aluminum Flange Housing
       const baseHousing = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.68, 0.78, 0.24, 32).rotateX(Math.PI / 2),
+        new THREE.CylinderGeometry(0.68, 0.78, 0.24, 36).rotateX(Math.PI / 2),
         mat.castAluminum
       );
       baseHousing.position.z = -0.10;
       diffGroup.add(baseHousing);
 
-      // 12 Radial Reinforcing Ribs (matching the museum photo)
       for (let r = 0; r < 12; r++) {
         const a = (r / 12) * Math.PI * 2;
         const rib = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.34, 0.16), mat.castAluminum);
@@ -960,7 +1178,6 @@
         rib.rotation.z = a - Math.PI / 2;
         diffGroup.add(rib);
 
-        // Perimeter socket-head housing bolts
         const hBolt = new THREE.Mesh(
           new THREE.CylinderGeometry(0.032, 0.032, 0.12, 8).rotateX(Math.PI / 2),
           mat.machinedChrome
@@ -969,37 +1186,21 @@
         diffGroup.add(hBolt);
       }
 
-      // Gleaming Recessed 6-Bolt CV Output Flange (Rotates at Output/Final Drive RPM)
       const cvRotor = new THREE.Group();
       cvRotor.position.z = 0.06;
+      cvRotor.add(new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.16, 36).rotateX(Math.PI / 2), mat.machinedChrome));
 
-      const cvCup = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.46, 0.48, 0.16, 32).rotateX(Math.PI / 2),
-        mat.machinedChrome
-      );
-      cvRotor.add(cvCup);
-
-      const cvRecess = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.28, 0.10, 24).rotateX(Math.PI / 2),
-        mat.darkSteel
-      );
+      const cvRecess = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.28, 0.10, 28).rotateX(Math.PI / 2), mat.darkSteel);
       cvRecess.position.z = 0.05;
       cvRotor.add(cvRecess);
 
-      const centerNut = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11, 0.11, 0.12, 6).rotateX(Math.PI / 2),
-        mat.machinedChrome
-      );
+      const centerNut = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.12, 6).rotateX(Math.PI / 2), mat.machinedChrome);
       centerNut.position.z = 0.06;
       cvRotor.add(centerNut);
 
-      // 6 Recessed CV Bolt Holes
       for (let b = 0; b < 6; b++) {
         const a = (b / 6) * Math.PI * 2;
-        const bolt = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.042, 0.042, 0.18, 12).rotateX(Math.PI / 2),
-          mat.darkSteel
-        );
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.18, 12).rotateX(Math.PI / 2), mat.darkSteel);
         bolt.position.set(Math.cos(a) * 0.36, Math.sin(a) * 0.36, 0.03);
         cvRotor.add(bolt);
       }
@@ -1013,46 +1214,31 @@
     // 9. REAR TORSEN CENTER DIFFERENTIAL (+X TAIL)
     // =========================================================================
     const torsenGroup = new THREE.Group();
-    torsenGroup.position.set(6.05, 0, 0);
+    torsenGroup.position.set(6.02, 0, 0);
     transGroup.add(torsenGroup);
 
-    // Cutaway Cylindrical Drum Cage
-    const cageFront = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.50, 0.50, 0.08, 28).rotateZ(Math.PI / 2),
-      mat.hardenedSteel
-    );
-    cageFront.position.x = -0.34;
+    const cageFront = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 32).rotateZ(Math.PI / 2), mat.hardenedSteel);
+    cageFront.position.x = -0.32;
     torsenGroup.add(cageFront);
 
-    const cageBack = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.50, 0.50, 0.08, 28).rotateZ(Math.PI / 2),
-      mat.hardenedSteel
-    );
-    cageBack.position.x = 0.34;
+    const cageBack = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 32).rotateZ(Math.PI / 2), mat.hardenedSteel);
+    cageBack.position.x = 0.32;
     torsenGroup.add(cageBack);
 
-    // 4 Interlocking Helical Worm Gears inside the Torsen Cage
-    const wormGeo = createHelicalGearGeometry(10, 0.14, 0.48, THREE.MathUtils.degToRad(38), 0.04, 10);
+    const wormGeo = createHelicalGearGeometry(10, 0.14, 0.46, THREE.MathUtils.degToRad(38), 0.04, 10);
     for (let w = 0; w < 4; w++) {
       const a = (w / 4) * Math.PI * 2 + Math.PI / 4;
       const worm = new THREE.Mesh(wormGeo, mat.goldenBrass);
-      worm.position.set(0, Math.cos(a) * 0.30, Math.sin(a) * 0.30);
+      worm.position.set(0, Math.cos(a) * 0.28, Math.sin(a) * 0.28);
       torsenGroup.add(worm);
     }
 
-    // Rear Propshaft 6-Bolt Output Flange
     const rearFlange = new THREE.Group();
-    rearFlange.position.set(6.62, 0, 0);
-    rearFlange.add(new THREE.Mesh(
-      new THREE.CylinderGeometry(0.32, 0.32, 0.12, 24).rotateZ(Math.PI / 2),
-      mat.machinedChrome
-    ));
+    rearFlange.position.set(6.78, 0, 0);
+    rearFlange.add(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 28).rotateZ(Math.PI / 2), mat.machinedChrome));
     for (let b = 0; b < 6; b++) {
       const a = (b / 6) * Math.PI * 2;
-      const bolt = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10).rotateZ(Math.PI / 2),
-        mat.darkSteel
-      );
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10).rotateZ(Math.PI / 2), mat.darkSteel);
       bolt.position.set(0.02, Math.cos(a) * 0.22, Math.sin(a) * 0.22);
       rearFlange.add(bolt);
     }
@@ -1062,93 +1248,94 @@
     // 10. SWEEPING BRUSHED STAINLESS EXHAUST PIPE & CATALYTIC CANISTER
     // =========================================================================
     const exhaustCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.30, -0.45, 0.98),
-      new THREE.Vector3(0.45, -1.32, 1.08),
-      new THREE.Vector3(1.45, -1.48, 0.96),
-      new THREE.Vector3(2.65, -1.42, 0.68),
-      new THREE.Vector3(3.85, -1.35, 0.56),
-      new THREE.Vector3(5.60, -1.35, 0.54)
+      new THREE.Vector3(-0.30, -0.55, 1.02),
+      new THREE.Vector3(0.45, -1.52, 1.18),
+      new THREE.Vector3(1.50, -1.96, 1.08),
+      new THREE.Vector3(2.80, -2.02, 0.85),
+      new THREE.Vector3(4.20, -1.92, 0.68),
+      new THREE.Vector3(5.80, -1.80, 0.60)
     ]);
-    const exhaustTube = new THREE.Mesh(
-      new THREE.TubeGeometry(exhaustCurve, 48, 0.20, 20, false),
-      mat.stainlessExhaust
-    );
-    groups.exhaust.add(exhaustTube);
+    groups.exhaust.add(new THREE.Mesh(new THREE.TubeGeometry(exhaustCurve, 52, 0.19, 24, false), mat.stainlessExhaust));
 
-    // 3-Bolt Exhaust Flange under the Side Differential
     const exFlangeGroup = new THREE.Group();
-    exFlangeGroup.position.set(1.65, -1.47, 0.92);
-    exFlangeGroup.rotation.y = 0.24;
-    exFlangeGroup.add(new THREE.Mesh(
-      new THREE.CylinderGeometry(0.30, 0.30, 0.09, 20).rotateZ(Math.PI / 2),
-      mat.stainlessExhaust
-    ));
+    exFlangeGroup.position.set(1.65, -1.97, 1.06);
+    exFlangeGroup.rotation.y = 0.22;
+    exFlangeGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.09, 24).rotateZ(Math.PI / 2), mat.stainlessExhaust));
     for (let b = 0; b < 3; b++) {
       const a = (b / 3) * Math.PI * 2;
-      const bolt = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.03, 0.03, 0.16, 8).rotateZ(Math.PI / 2),
-        mat.darkSteel
-      );
-      bolt.position.set(0, Math.cos(a) * 0.24, Math.sin(a) * 0.24);
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.16, 8).rotateZ(Math.PI / 2), mat.darkSteel);
+      bolt.position.set(0, Math.cos(a) * 0.22, Math.sin(a) * 0.22);
       exFlangeGroup.add(bolt);
     }
     groups.exhaust.add(exFlangeGroup);
 
-    // Catalytic / Resonator Canister
-    const catCanister = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.36, 0.34, 1.55, 24).rotateZ(Math.PI / 2),
-      mat.stainlessExhaust
-    );
-    catCanister.position.set(4.55, -1.35, 0.55);
+    const catCanister = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.32, 1.50, 28).rotateZ(Math.PI / 2), mat.stainlessExhaust);
+    catCanister.position.set(4.65, -1.88, 0.65);
     groups.exhaust.add(catCanister);
 
     // =========================================================================
-    // 11. SCULPTED MUSEUM GLASS HARNESS (FULL GLASS / HALF CUT / HIDDEN)
+    // 11. PERFECTLY FITTED SCULPTED MUSEUM GLASS HARNESS (FULL / HALF / HIDDEN)
     // =========================================================================
-    // Engine Block & Head Glass (Full)
-    const engFullBlock = new THREE.BoxGeometry(4.65, 3.20, 1.56);
-    addGlassPart(groups.glassFull, engFullBlock, new THREE.Vector3(-2.44, 0.85, 0));
 
-    const engFullHead = new THREE.BoxGeometry(4.80, 1.12, 1.62);
-    addGlassPart(groups.glassFull, engFullHead, new THREE.Vector3(-2.44, 3.00, 0));
+    // 11A. Smooth Lofted 3D Glass Transmission Casing (Zero Clipping on Any Gear!)
+    groups.glassFull.add(createLoftedTransmissionGlass(false));
+    groups.glassHalf.add(createLoftedTransmissionGlass(true));
 
-    // Bellhousing & Longitudinal Transmission Glass (Full)
-    const bellFull = new THREE.CylinderGeometry(0.84, 1.15, 1.55, 32).rotateZ(Math.PI / 2);
-    addGlassPart(groups.glassFull, bellFull, new THREE.Vector3(0.88, -0.22, 0));
+    // Contoured Side Differential Glass Collar meeting the +Z ribbed housing
+    const sideCollarFull = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.76, 0.84, 0.36, 32).rotateX(Math.PI / 2),
+      mat.glassHarness
+    );
+    sideCollarFull.position.set(1.15, -0.42, 0.78);
+    sideCollarFull.renderOrder = 3;
+    groups.glassFull.add(sideCollarFull);
 
-    const transFull = new THREE.CylinderGeometry(0.64, 0.90, 4.65, 32).rotateZ(Math.PI / 2);
-    addGlassPart(groups.glassFull, transFull, new THREE.Vector3(3.98, -0.35, 0));
-
-    // Half-Cutaway Glass Harness (Open on +Z viewer side to expose twisting gears & pistons)
-    const engHalfBlock = new THREE.BoxGeometry(4.65, 3.20, 0.78);
-    addGlassPart(groups.glassHalf, engHalfBlock, new THREE.Vector3(-2.44, 0.85, -0.40));
-
-    const bellHalf = new THREE.CylinderGeometry(0.84, 1.15, 1.55, 24, 1, false, Math.PI, Math.PI).rotateZ(Math.PI / 2);
-    addGlassPart(groups.glassHalf, bellHalf, new THREE.Vector3(0.88, -0.22, 0));
-
-    const transHalf = new THREE.CylinderGeometry(0.64, 0.90, 4.65, 24, 1, false, Math.PI, Math.PI).rotateZ(Math.PI / 2);
-    addGlassPart(groups.glassHalf, transHalf, new THREE.Vector3(3.98, -0.35, 0));
-
-    // Machined Aluminum Flange Rings & Lower Sump
-    [
-      { x: 0.12, r: 1.14, y: -0.22 },
-      { x: 1.66, r: 0.88, y: -0.32 },
-      { x: 6.32, r: 0.62, y: -0.22 }
-    ].forEach(f => {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(f.r, 0.042, 12, 36).rotateY(Math.PI / 2),
-        mat.castAluminum
-      );
-      ring.position.set(f.x, f.y, 0);
-      groups.glassHardware.add(ring);
+    // 11B. Smooth Rounded Engine Block & DOHC Valve Cover Glass Harness
+    const blockGlassGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.56, 2.86, 0.34), {
+      depth: 4.66, bevelEnabled: true, bevelSegments: 5, bevelSize: 0.06, bevelThickness: 0.08
     });
+    blockGlassGeo.translate(0, 0, -2.33);
+    blockGlassGeo.rotateY(Math.PI / 2);
+    const blockGlassFull = new THREE.Mesh(blockGlassGeo, mat.glassHarness);
+    blockGlassFull.position.set(-2.44, 0.96, 0);
+    blockGlassFull.renderOrder = 3;
+    groups.glassFull.add(blockGlassFull);
 
-    const oilPan = new THREE.Mesh(new THREE.BoxGeometry(4.55, 0.42, 1.40), mat.castAluminum);
-    oilPan.position.set(-2.44, -1.02, 0);
-    groups.engine.add(oilPan);
+    const headGlassGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.66, 1.18, 0.38), {
+      depth: 4.82, bevelEnabled: true, bevelSegments: 5, bevelSize: 0.06, bevelThickness: 0.08
+    });
+    headGlassGeo.translate(0, 0, -2.41);
+    headGlassGeo.rotateY(Math.PI / 2);
+    const headGlassFull = new THREE.Mesh(headGlassGeo, mat.glassHarness);
+    headGlassFull.position.set(-2.44, 3.02, 0);
+    headGlassFull.renderOrder = 3;
+    groups.glassFull.add(headGlassFull);
+
+    // Half-Cut Engine Glass (Cleanly open on +Z viewer side)
+    const blockHalfGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(0.80, 2.86, 0.24), {
+      depth: 4.66, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.05, bevelThickness: 0.06
+    });
+    blockHalfGeo.translate(0, 0, -2.33);
+    blockHalfGeo.rotateY(Math.PI / 2);
+    const blockGlassHalf = new THREE.Mesh(blockHalfGeo, mat.glassHarness);
+    blockGlassHalf.position.set(-2.44, 0.96, -0.40);
+    blockGlassHalf.renderOrder = 3;
+    groups.glassHalf.add(blockGlassHalf);
+
+    // Machined Aluminum Bellhousing Flange Ring with Perimeter Hex Bolts
+    const bellRing = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.045, 14, 44).rotateY(Math.PI / 2), mat.castAluminum);
+    bellRing.position.set(-0.08, -0.02, 0);
+    groups.glassHardware.add(bellRing);
+
+    for (let b = 0; b < 14; b++) {
+      const a = (b / 14) * Math.PI * 2;
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.10, 6).rotateZ(Math.PI / 2), mat.machinedChrome);
+      bolt.position.set(-0.08, -0.02 + Math.cos(a) * 1.06, Math.sin(a) * 1.06);
+      groups.glassHardware.add(bolt);
+    }
 
     // =========================================================================
-    // 12. WEB AUDIO API 5-CYLINDER SOUND SYNTHESIZER
+    // 12. WEB AUDIO API 5-CYLINDER HARMONIC SOUND SYNTHESIZER
     // =========================================================================
     let audioCtx = null, oscFund = null, oscHarm = null, oscSub = null, masterGain = null, filterNode = null;
 
@@ -1184,21 +1371,21 @@
     function updateAudio() {
       if (!audioCtx || !state.audioEnabled) return;
       const now = audioCtx.currentTime;
-      if (state.rpm <= 10) {
+      if (state.currentRPM <= 15) {
         masterGain.gain.setTargetAtTime(0.0, now, 0.06);
         return;
       }
-      masterGain.gain.setTargetAtTime(0.20, now, 0.06);
-      const revHz = state.rpm / 60;
-      const firingHz = revHz * 2.5;
+      masterGain.gain.setTargetAtTime(0.18, now, 0.06);
+      const revHz = state.currentRPM / 60;
+      const firingHz = revHz * 2.5; // Iconic 5-cylinder 2.5th engine order
       oscFund.frequency.setTargetAtTime(firingHz, now, 0.04);
       oscHarm.frequency.setTargetAtTime(firingHz * 2.0, now, 0.04);
       oscSub.frequency.setTargetAtTime(revHz * 1.25, now, 0.04);
-      filterNode.frequency.setTargetAtTime(180 + (state.rpm / 7000) * 1600, now, 0.05);
+      filterNode.frequency.setTargetAtTime(180 + (state.currentRPM / 7000) * 1650, now, 0.05);
     }
 
     // =========================================================================
-    // 13. UI EVENT LISTENERS & CAMERA PRESETS
+    // 13. UI EVENT LISTENERS & CUBIC-EASED CAMERA PRESETS
     // =========================================================================
     const lblPastel = document.getElementById('lbl-pastel');
     document.querySelectorAll('.swatch-btn').forEach(btn => {
@@ -1206,7 +1393,7 @@
         document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const hex = btn.dataset.color;
-        scene.background = new THREE.Color(hex);
+        scene.background.set(hex);
         document.body.style.background = hex;
         lblPastel.textContent = btn.dataset.name;
       });
@@ -1224,8 +1411,8 @@
     });
 
     document.getElementById('slider-rpm').addEventListener('input', e => {
-      state.rpm = parseInt(e.target.value, 10);
-      document.getElementById('lbl-rpm').textContent = `${state.rpm} RPM`;
+      state.targetRPM = parseInt(e.target.value, 10);
+      document.getElementById('lbl-rpm').textContent = `${state.targetRPM} RPM`;
     });
 
     document.getElementById('slider-timescale').addEventListener('input', e => {
@@ -1248,9 +1435,10 @@
       playIcon.textContent = '▶';
       playLabel.textContent = 'Play';
       btnPlay.classList.remove('active');
-      state.crankAngleDeg = (state.crankAngleDeg + 15) % 720;
+      const stepRad = THREE.MathUtils.degToRad(15);
+      state.crankAngleRad = (state.crankAngleRad + stepRad) % (Math.PI * 4);
       const ratio = SPEC.gearRatios[state.selectedGear];
-      if (ratio !== 0) state.outputAngleRad += THREE.MathUtils.degToRad(15) / ratio;
+      if (ratio !== 0) state.outputAngleRad += stepRad / ratio;
     });
 
     document.querySelectorAll('.gear-btn').forEach(btn => {
@@ -1269,7 +1457,7 @@
       state.audioEnabled = !state.audioEnabled;
       audioIcon.textContent = state.audioEnabled ? '🔊' : '🔇';
       btnAudio.classList.toggle('active', state.audioEnabled);
-      masterGain.gain.setTargetAtTime(state.audioEnabled ? 0.20 : 0.0, audioCtx.currentTime, 0.06);
+      masterGain.gain.setTargetAtTime(state.audioEnabled ? 0.18 : 0.0, audioCtx.currentTime, 0.06);
     });
 
     const controlsPanel = document.getElementById('controls-panel');
@@ -1284,17 +1472,22 @@
     document.getElementById('tog-combustion').addEventListener('change', e => groups.combustion.visible = e.target.checked);
 
     const CAM_PRESETS = {
-      gearbox:    { pos: [2.85, 0.85, 5.45], look: [3.15, -0.35, 0.10] },
-      full:       { pos: [1.0, 2.2, 12.2],   look: [0.8, 0.5, 0.0] },
-      pistons:    { pos: [-2.4, 1.5, 5.6],   look: [-2.44, 1.1, 0.0] },
-      valvetrain: { pos: [-1.8, 4.1, 4.0],   look: [-2.44, 2.8, 0.0] },
-      macro:      { pos: [3.35, -0.35, 1.45], look: [3.44, -0.52, 0.0] }
+      hero:     { pos: [1.15, 1.85, 11.4],  look: [0.95, 0.25, 0.0] },
+      gearbox:  { pos: [3.25, 0.65, 5.25],  look: [3.40, -0.45, 0.0] },
+      sidediff: { pos: [1.35, -0.15, 3.65], look: [1.15, -0.42, 0.55] },
+      pistons:  { pos: [-2.40, 0.75, 5.65], look: [-2.44, 0.45, 0.0] },
+      macro:    { pos: [-2.44, 1.35, 1.75], look: [-2.44, 1.25, 0.0] },
+      torsen:   { pos: [7.65, 0.65, 2.55],  look: [6.02, -0.05, 0.0] }
     };
 
     function goToPreset(key) {
       const p = CAM_PRESETS[key];
-      state.cameraTargetPos = new THREE.Vector3(...p.pos);
-      state.cameraTargetLook = new THREE.Vector3(...p.look);
+      state.camStartPos.copy(camera.position);
+      state.camStartLook.copy(controls.target);
+      state.camEndPos.set(p.pos[0], p.pos[1], p.pos[2]);
+      state.camEndLook.set(p.look[0], p.look[1], p.look[2]);
+      state.camStartTime = performance.now() / 1000;
+      state.camTransitioning = true;
     }
 
     document.querySelectorAll('.cam-btn').forEach(btn => {
@@ -1306,24 +1499,26 @@
     });
 
     document.getElementById('btn-reset-view').addEventListener('click', () => {
-      document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === 'gearbox'));
-      goToPreset('gearbox');
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === 'hero'));
+      goToPreset('hero');
     });
 
     controls.addEventListener('start', () => {
-      state.cameraTargetPos = null;
-      state.cameraTargetLook = null;
+      state.camTransitioning = false;
     });
 
     // =========================================================================
-    // 14. ANIMATION LOOP & SYNCHRONIZED KINEMATICS
+    // 14. BUTTER-SMOOTH ANIMATION LOOP & CONTINUOUS PHASE INTEGRATION
     // =========================================================================
     const telRpm = document.getElementById('tel-rpm');
     const telGear = document.getElementById('tel-gear');
     const telOutRpm = document.getElementById('tel-outrpm');
+    const telFire = document.getElementById('tel-fire');
     const telAngle = document.getElementById('tel-angle');
     const lblZoom = document.getElementById('lbl-zoom');
 
+    const TWO_PI = Math.PI * 2;
+    const FOUR_PI = Math.PI * 4;
     let lastTime = performance.now();
 
     function animate(now) {
@@ -1331,24 +1526,42 @@
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (state.playing && state.rpm > 0) {
-        const deltaDeg = (state.rpm / 60) * 360 * state.timeScale * dt;
-        state.crankAngleDeg = (state.crankAngleDeg + deltaDeg) % 720;
-        const ratio = SPEC.gearRatios[state.selectedGear];
-        if (ratio !== 0) state.outputAngleRad += THREE.MathUtils.degToRad(deltaDeg) / ratio;
-      }
+      // 1) Critically damped RPM inertia (fluid weighted response)
+      const desiredRPM = state.playing ? state.targetRPM : 0;
+      const rpmAlpha = 1 - Math.exp(-7.0 * dt);
+      state.currentRPM += (desiredRPM - state.currentRPM) * rpmAlpha;
+      if (state.currentRPM < 0.25 && desiredRPM === 0) state.currentRPM = 0;
 
-      const thetaRad = THREE.MathUtils.degToRad(state.crankAngleDeg);
+      // 2) Continuous phase integration for Crankshaft AND Output Shaft
+      const crankOmega = (state.currentRPM / 60) * TWO_PI * state.timeScale;
+      state.crankAngleRad = (state.crankAngleRad + crankOmega * dt) % FOUR_PI;
+
+      const ratio = SPEC.gearRatios[state.selectedGear];
+      const targetOutputOmega = (ratio === 0) ? 0 : (crankOmega / ratio);
+      const outAlpha = 1 - Math.exp(-9.0 * dt);
+      state.outputOmega += (targetOutputOmega - state.outputOmega) * outAlpha;
+      state.outputAngleRad += state.outputOmega * dt;
+
+      const thetaRad = state.crankAngleRad;
+      const crankAngleDeg = THREE.MathUtils.radToDeg(thetaRad);
+
       // Crankshaft & Camshafts rotate around X-axis
       crankshaftGroup.rotation.x = thetaRad;
       intakeCamGroup.rotation.x = thetaRad * 0.5;
       exhaustCamGroup.rotation.x = thetaRad * 0.5;
 
-      // 5-Cylinder Slider-Crank Kinematics (in Y-Z plane)
+      // 3) 5-Cylinder Slider-Crank Kinematics (in Y-Z plane)
       const r = SPEC.crankRadius;
       const L = SPEC.rodLength;
+      let activeFireCyl = 1;
+      let minFireDeg = 999;
+
       for (let i = 0; i < SPEC.cylCount; i++) {
-        const cycleDeg = ((state.crankAngleDeg - SPEC.firingOffsetDeg[i]) % 720 + 720) % 720;
+        const cycleDeg = ((crankAngleDeg - SPEC.firingOffsetDeg[i]) % 720 + 720) % 720;
+        if (cycleDeg < minFireDeg) {
+          minFireDeg = cycleDeg;
+          activeFireCyl = i + 1;
+        }
         const phi = THREE.MathUtils.degToRad(cycleDeg);
         const pinZ = -r * Math.sin(phi);
         const sqrtTerm = Math.sqrt(L * L - pinZ * pinZ);
@@ -1367,84 +1580,92 @@
 
         if (cycleDeg < 180) {
           comb.material.color.setHex(0xea580c);
-          comb.material.opacity = 0.50 * (1 - (cycleDeg / 180) * 0.75);
+          comb.material.opacity = 0.48 * (1 - (cycleDeg / 180) * 0.75);
         } else if (cycleDeg < 360) {
           comb.material.color.setHex(0xdc2626);
-          comb.material.opacity = 0.20;
+          comb.material.opacity = 0.19;
         } else if (cycleDeg < 540) {
           comb.material.color.setHex(0x0284c7);
-          comb.material.opacity = 0.18;
+          comb.material.opacity = 0.17;
         } else {
           comb.material.color.setHex(0xd97706);
-          comb.material.opacity = 0.14 + ((cycleDeg - 540) / 180) * 0.22;
+          comb.material.opacity = 0.13 + ((cycleDeg - 540) / 180) * 0.22;
         }
 
         const spark = sparkMeshes[i];
         spark.material.opacity = cycleDeg < 18 ? 1.0 - (cycleDeg / 18) : 0.0;
       }
 
-      // 20 Animated Valves
+      // 4) Smooth C2-Continuous Raised-Cosine Valve Lift Profile
       for (let v = 0; v < valves.length; v++) {
         const val = valves[v];
-        const cycleDeg = ((state.crankAngleDeg - SPEC.firingOffsetDeg[val.cylIndex]) % 720 + 720) % 720;
+        const cycleDeg = ((crankAngleDeg - SPEC.firingOffsetDeg[val.cylIndex]) % 720 + 720) % 720;
         let lift = 0;
         if (val.type === 'intake' && cycleDeg >= 360 && cycleDeg <= 540) {
-          lift = Math.sin(((cycleDeg - 360) / 180) * Math.PI) * 0.13;
+          const u = (cycleDeg - 360) / 180;
+          lift = 0.5 * (1 - Math.cos(TWO_PI * u)) * 0.135;
         } else if (val.type === 'exhaust' && cycleDeg >= 180 && cycleDeg <= 360) {
-          lift = Math.sin(((cycleDeg - 180) / 180) * Math.PI) * 0.13;
+          const u = (cycleDeg - 180) / 180;
+          lift = 0.5 * (1 - Math.cos(TWO_PI * u)) * 0.135;
         }
         val.group.position.z = val.baseZ - Math.sin(val.tiltX) * lift;
         val.group.position.y = val.baseY - Math.cos(val.tiltX) * lift;
         val.spring.scale.y = 1.0 - lift * 2.2;
       }
 
-      // Helical Transmission: Synchronized Counter-Rotation of Meshing Gears
+      // 5) Helical Transmission Counter-Rotation & Smooth Sliding Shift Forks
       inputShaft.rotation.x = thetaRad;
-      inputHelicalGears.forEach(g => g.mesh.rotation.x = thetaRad * g.ratio);
-      outputHelicalGears.forEach(g => g.mesh.rotation.x = thetaRad * g.ratio);
+      for (let i = 0; i < inputHelicalGears.length; i++) {
+        inputHelicalGears[i].mesh.rotation.x = thetaRad * inputHelicalGears[i].ratio;
+      }
+      for (let i = 0; i < outputHelicalGears.length; i++) {
+        outputHelicalGears[i].mesh.rotation.x = thetaRad * outputHelicalGears[i].ratio;
+      }
       revIdler.rotation.x = -thetaRad * (15 / 14);
 
       outputShaft.rotation.x = -state.outputAngleRad;
       diffPinion.rotation.x = -state.outputAngleRad;
 
-      // Sliding Dog-Clutch Synchronizer Sleeves & Shift Forks
-      sleeves.forEach(s => {
+      const forkAlpha = 1 - Math.exp(-12.0 * dt);
+      for (let i = 0; i < sleeves.length; i++) {
+        const s = sleeves[i];
         let targetX = s.hub.restX;
         if (state.selectedGear === s.hub.leftGear) targetX = s.hub.leftX;
         else if (state.selectedGear === s.hub.rightGear) targetX = s.hub.rightX;
-        s.currentX += (targetX - s.currentX) * 0.18;
+        s.currentX += (targetX - s.currentX) * forkAlpha;
         s.sleeveGroup.position.x = s.currentX;
         s.sleeveGroup.rotation.x = -state.outputAngleRad;
         s.forkGroup.position.x = s.currentX;
-      });
+      }
 
-      // Side Differential Ring Gear, 6-Bolt CV Flanges & Rear Torsen
       const wheelRad = state.outputAngleRad / SPEC.finalDrive;
       diffRingGear.rotation.z = wheelRad;
-      diffFlanges.forEach(f => f.rotation.z = wheelRad);
+      diffFlanges[0].rotation.z = wheelRad;
+      diffFlanges[1].rotation.z = wheelRad;
       torsenGroup.rotation.x = -state.outputAngleRad;
       rearFlange.rotation.x = -state.outputAngleRad;
 
-      // Telemetry HUD
-      const ratio = SPEC.gearRatios[state.selectedGear];
-      const flangeRpm = ratio === 0 ? 0 : Math.round(state.rpm / (ratio * SPEC.finalDrive));
-      telRpm.textContent = state.rpm;
-      telGear.textContent = ratio === 0 ? 'N' : `${state.selectedGear} (${Math.abs(ratio).toFixed(2)})`;
-      telOutRpm.textContent = flangeRpm;
-      telAngle.textContent = `${Math.round(state.crankAngleDeg)}°`;
+      // 6) Live Telemetry HUD
+      const outRPM = (state.timeScale > 0) ? Math.round((state.outputOmega / (TWO_PI * state.timeScale)) * 60) : 0;
+      telRpm.textContent = Math.round(state.currentRPM);
+      telGear.textContent = state.selectedGear;
+      telOutRpm.textContent = outRPM;
+      telFire.textContent = `C${activeFireCyl}`;
+      telAngle.textContent = `${Math.round(crankAngleDeg)}°`;
 
       const dist = camera.position.distanceTo(controls.target);
       lblZoom.textContent = dist < 1 ? `${(dist * 100).toFixed(0)}mm` : `${(dist * 0.1).toFixed(2)}m`;
 
       updateAudio();
 
-      if (state.cameraTargetPos && state.cameraTargetLook) {
-        camera.position.lerp(state.cameraTargetPos, 0.08);
-        controls.target.lerp(state.cameraTargetLook, 0.08);
-        if (camera.position.distanceTo(state.cameraTargetPos) < 0.02) {
-          state.cameraTargetPos = null;
-          state.cameraTargetLook = null;
-        }
+      // 7) Cubic-Eased Camera Preset Transitions (Zero Allocations)
+      if (state.camTransitioning) {
+        const elapsed = (now / 1000) - state.camStartTime;
+        const t = Math.min(1, elapsed / state.camDuration);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        camera.position.lerpVectors(state.camStartPos, state.camEndPos, ease);
+        controls.target.lerpVectors(state.camStartLook, state.camEndLook, ease);
+        if (t >= 1) state.camTransitioning = false;
       }
 
       controls.update();
